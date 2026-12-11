@@ -148,8 +148,8 @@ export default function Header() {
             <span>Share</span>
           </button>
 
-          {/* User Auth Profile / Login Button */}
-          {currentUser ? (
+          {/* User Auth Profile (if authenticated) */}
+          {currentUser && (
             <div className="flex items-center gap-2 pl-1">
               <div className="flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs">
                 <img
@@ -162,21 +162,13 @@ export default function Header() {
                 </span>
                 <button
                   onClick={logoutUser}
-                  className="p-1 text-slate-400 hover:text-rose-600 transition-colors"
+                  className="p-1 text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
                   title="Sign out"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
-          ) : (
-            <Link
-              to="/login"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
-            >
-              <LogIn className="w-3.5 h-3.5 text-teal-400" />
-              <span>Sign In / 3D</span>
-            </Link>
           )}
         </div>
       </div>

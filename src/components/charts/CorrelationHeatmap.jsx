@@ -287,61 +287,78 @@ export default function CorrelationHeatmap({ dynamicData = null }) {
             </div>
 
             {/* Matrix Table */}
-            <div className="overflow-x-auto border border-slate-200 rounded-2xl bg-white p-3 shadow-xs custom-scrollbar">
-              <div style={{ minWidth: Math.max(500, (variables.length + 1) * 55) }}>
-                {/* Header Row */}
+            <div className="overflow-x-auto border border-slate-200 rounded-2xl bg-white p-4 shadow-xs custom-scrollbar">
+              <div 
+                className="pt-2 pr-14 pb-2"
+                style={{ minWidth: Math.max(680, 180 + variables.length * 62) }}
+              >
+                {/* Header Row with Angled Full Column Names */}
                 <div 
-                  className="grid gap-1 pb-2 border-b border-slate-100 text-[10px] font-extrabold text-slate-600"
-                  style={{ gridTemplateColumns: `minmax(80px, 130px) repeat(${variables.length}, minmax(42px, 1fr))` }}
+                  className="grid gap-1 border-b border-slate-200 text-xs font-bold text-slate-700 items-end pb-2"
+                  style={{ 
+                    gridTemplateColumns: `minmax(140px, 190px) repeat(${variables.length}, minmax(54px, 1fr))` 
+                  }}
                 >
-                  <div className="p-1 truncate text-slate-400">Metric</div>
-                  {shortLabels.map((lbl, idx) => (
-                    <div key={idx} className="p-1 text-center truncate font-bold text-slate-700" title={variables[idx]}>
-                      {lbl}
+                  <div className="pb-2 text-slate-400 font-mono text-[10px] uppercase tracking-wider self-end font-bold">
+                    Feature Metric
+                  </div>
+                  {variables.map((colName, idx) => (
+                    <div 
+                      key={idx} 
+                      className="relative h-32 flex items-end justify-center pb-1 overflow-visible select-none"
+                      title={colName}
+                    >
+                      <div 
+                        className="absolute bottom-1 left-1/2 -rotate-45 origin-bottom-left whitespace-nowrap text-[11px] font-bold text-slate-800 tracking-tight"
+                      >
+                        {colName}
+                      </div>
                     </div>
                   ))}
                 </div>
 
-                {/* Rows */}
-                {matrix.map((row, rowIdx) => (
-                  <div 
-                    key={rowIdx} 
-                    className="grid gap-1 py-0.5 items-center"
-                    style={{ gridTemplateColumns: `minmax(80px, 130px) repeat(${variables.length}, minmax(42px, 1fr))` }}
-                  >
+                {/* Rows with Full Column Names */}
+                <div className="space-y-1 pt-2">
+                  {matrix.map((row, rowIdx) => (
                     <div 
-                      className="text-[10px] font-bold text-slate-800 truncate pr-1" 
-                      title={variables[rowIdx]}
+                      key={rowIdx} 
+                      className="grid gap-1 py-0.5 items-center"
+                      style={{ gridTemplateColumns: `minmax(140px, 190px) repeat(${variables.length}, minmax(54px, 1fr))` }}
                     >
-                      {shortLabels[rowIdx]}
-                    </div>
-
-                    {row.map((val, colIdx) => (
-                      <button
-                        key={colIdx}
-                        onClick={() => setSelectedPair({
-                          var1: variables[rowIdx],
-                          var2: variables[colIdx],
-                          val
-                        })}
-                        onMouseEnter={() => setHoveredCell({
-                          var1: variables[rowIdx],
-                          var2: variables[colIdx],
-                          val
-                        })}
-                        onMouseLeave={() => setHoveredCell(null)}
-                        className={`
-                          h-8 flex items-center justify-center rounded-lg text-[10px] font-mono transition-all
-                          ${getCellColor(val)}
-                          ${selectedPair && selectedPair.var1 === variables[rowIdx] && selectedPair.var2 === variables[colIdx] ? 'ring-2 ring-blue-600 scale-105 z-10 shadow-sm' : 'hover:scale-105'}
-                        `}
-                        title={`${variables[rowIdx]} × ${variables[colIdx]}: r = ${typeof val === 'number' ? val.toFixed(3) : val}`}
+                      <div 
+                        className="text-[11px] font-bold text-slate-800 leading-tight pr-2" 
+                        title={variables[rowIdx]}
                       >
-                        {val === 1.0 ? '1.0' : typeof val === 'number' ? (val > 0 ? `+${val.toFixed(2).replace('0.', '.')}` : val.toFixed(2).replace('-0.', '-.')) : '—'}
-                      </button>
-                    ))}
-                  </div>
-                ))}
+                        {variables[rowIdx]}
+                      </div>
+
+                      {row.map((val, colIdx) => (
+                        <button
+                          key={colIdx}
+                          onClick={() => setSelectedPair({
+                            var1: variables[rowIdx],
+                            var2: variables[colIdx],
+                            val
+                          })}
+                          onMouseEnter={() => setHoveredCell({
+                            var1: variables[rowIdx],
+                            var2: variables[colIdx],
+                            val
+                          })}
+                          onMouseLeave={() => setHoveredCell(null)}
+                          className={`
+                            h-8 sm:h-8.5 flex items-center justify-center rounded-lg text-[10px] font-mono transition-all cursor-pointer
+                            ${getCellColor(val)}
+                            ${selectedPair && selectedPair.var1 === variables[rowIdx] && selectedPair.var2 === variables[colIdx] ? 'ring-2 ring-blue-600 scale-105 z-10 shadow-sm' : 'hover:scale-105'}
+                          `}
+                          title={`${variables[rowIdx]} × ${variables[colIdx]}: r = ${typeof val === 'number' ? val.toFixed(3) : val}`}
+                        >
+                          {val === 1.0 ? '1.0' : typeof val === 'number' ? (val > 0 ? `+${val.toFixed(2).replace('0.', '.')}` : val.toFixed(2).replace('-0.', '-.')) : '—'}
+                        </button>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </motion.div>

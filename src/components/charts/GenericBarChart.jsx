@@ -89,12 +89,15 @@ export default function GenericBarChart({
         <BarChart
           layout="horizontal"
           data={data}
-          margin={config.margin}
+          margin={{
+            ...config.margin,
+            bottom: (config.margin?.bottom || 8) + (colName ? 16 : 0)
+          }}
         >
           <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" vertical={false} />
           <XAxis
             dataKey={xKey}
-            height={config.xAxisHeight}
+            height={config.xAxisHeight + (colName ? 20 : 0)}
             tick={
               <SmartXAxisTick
                 angle={config.angle}
@@ -106,6 +109,18 @@ export default function GenericBarChart({
             axisLine={{ stroke: '#CBD5E1' }}
             tickLine={false}
             interval={0}
+            label={
+              colName
+                ? {
+                    value: colName.replace(/_/g, ' '),
+                    position: 'insideBottom',
+                    offset: -4,
+                    fill: '#475569',
+                    fontSize: 11,
+                    fontWeight: 700
+                  }
+                : undefined
+            }
           />
           <YAxis
             type="number"
@@ -113,6 +128,15 @@ export default function GenericBarChart({
             axisLine={false}
             tickLine={false}
             tickFormatter={(v) => formatMetricValue(v)}
+            label={{
+              value: 'Count',
+              angle: -90,
+              position: 'insideLeft',
+              fill: '#94A3B8',
+              fontSize: 10,
+              fontWeight: 600,
+              offset: 8
+            }}
           />
           <Tooltip
             content={<SmartChartTooltip columnName={colName} valueLabel="Count" />}

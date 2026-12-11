@@ -10,8 +10,6 @@ import AcademicLifestylePage from './pages/AcademicLifestylePage'
 import MultivariatePage from './pages/MultivariatePage'
 import StatisticalAnalysisPage from './pages/StatisticalAnalysisPage'
 import InsightsRecommendationsPage from './pages/InsightsRecommendationsPage'
-import AuthPage from './pages/AuthPage'
-
 // AI Automated EDA Pages
 import AIEdaOverviewPage from './pages/ai-eda/AIEdaOverviewPage'
 import DataQualityPage from './pages/ai-eda/DataQualityPage'
@@ -29,12 +27,12 @@ export default function App() {
         <AIEdaProvider>
           <BrowserRouter>
             <Routes>
-              {/* 3D Animated Authentication Route */}
-              <Route path="/login" element={<AuthPage />} />
-              <Route path="/register" element={<AuthPage />} />
-
               {/* Public Temporary Shareable Snapshot Route */}
               <Route path="/share/:shareId" element={<SharedDashboardPage />} />
+
+              {/* Authentication routes disabled — redirect to home */}
+              <Route path="/login" element={<Navigate to="/" replace />} />
+              <Route path="/register" element={<Navigate to="/" replace />} />
 
               {/* Dashboard Master Layout */}
               <Route path="/" element={<DashboardLayout />}>

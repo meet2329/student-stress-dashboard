@@ -134,8 +134,8 @@ export default function Sidebar() {
 
       {/* Methodology & User Auth Section */}
       <div className="p-3 border-t border-slate-800/80 space-y-2">
-        {/* User Status / 3D Login */}
-        {currentUser ? (
+        {/* User Status (if logged in) */}
+        {currentUser && (
           <div className="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex items-center justify-between">
             <div className="flex items-center gap-2.5 min-w-0">
               <img
@@ -160,15 +160,6 @@ export default function Sidebar() {
               </button>
             )}
           </div>
-        ) : (
-          <Link
-            to="/login"
-            onClick={() => setMobileOpen(false)}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition-all justify-center"
-          >
-            <LogIn className="w-4 h-4" />
-            {!collapsed && <span>Sign In (3D Auth)</span>}
-          </Link>
         )}
 
         {/* Methodology Button */}
